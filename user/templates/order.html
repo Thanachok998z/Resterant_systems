@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>สั่งอาหาร</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Kanit', sans-serif;
+      }
+
+      body {
+        background-color: #f5f6fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        background-color: #ffffff;
+        width: 360px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        overflow: hidden;
+      }
+
+      .header {
+        background-color: #274efc;
+        color: white;
+        text-align: center;
+        padding: 1.5rem 1rem;
+      }
+
+      .header h2 {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      .header h4 {
+        font-weight: 400;
+        font-size: 0.9rem;
+      }
+
+      .menu {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+
+      .menu label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 1rem;
+        background-color: #f1f2f6;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .menu label:hover {
+        background-color: #dfe4ff;
+      }
+
+      .menu h3 {
+        font-weight: 500;
+        color: #2f3640;
+      }
+
+      .menu input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: #274efc;
+      }
+
+      .submit {
+        padding: 1rem;
+        background-color: #f5f6fa;
+      }
+
+      .submit input[type="submit"] {
+        width: 100%;
+        padding: 0.8rem;
+        background-color: #274efc;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .submit input[type="submit"]:hover {
+        background-color: #1e3ccc;
+      }
+
+      /* Scrollbar แบบสวย */
+      .menu::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .menu::-webkit-scrollbar-thumb {
+        background-color: #274efc;
+        border-radius: 3px;
+      }
+
+      .menu::-webkit-scrollbar-track {
+        background-color: #f5f6fa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h2>โต๊ะ {{ table }}</h2>
+        <h4>{{ customer }}</h4>
+      </div>
+      <form method="post">
+        <div class="menu">
+          {% for item in menu %}
+          <label>
+            <h3>{{ item.name }} - {{ '฿%.2f' % item.price }}</h3>
+            <input type="checkbox" name="food" value="{{ item.name }}">
+          </label>
+          {% endfor %}
+        </div>
+        <div class="submit">
+          <input type="submit" value="สั่งอาหาร">
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

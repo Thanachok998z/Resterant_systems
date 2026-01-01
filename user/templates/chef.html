@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แดชบอร์ดเชฟ</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Kanit", sans-serif;
+        background-color: #f5f6fa;
+      }
+
+      header {
+        background-color: #274efc;
+        color: white;
+        padding: 1rem 2rem;
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.8rem;
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+
+      .table-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 1rem;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s;
+      }
+
+      .table-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .table-header {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #2f3640;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .status {
+        padding: 0.2rem 0.6rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: white;
+      }
+
+      .status.pending {
+        background-color: #ff9f43;
+      }
+
+      .status.cooking {
+        background-color: #1e90ff;
+      }
+
+      .status.done {
+        background-color: #10ac84;
+      }
+
+      .food-list {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 0.5rem;
+      }
+
+      .food-list li {
+        padding: 0.4rem 0.6rem;
+        background-color: #f1f2f6;
+        margin-bottom: 0.3rem;
+        border-radius: 8px;
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>แดชบอร์ดเชฟ</h1>
+    </header>
+
+    <div class="dashboard">
+      {% for order in orders %}
+      <div class="table-card">
+        <div class="table-header">
+          โต๊ะ {{ order.table_number }} {% if order.status == 'pending' %}
+          <span class="status pending">รอทำ</span>
+          {% elif order.status == 'cooking' %}
+          <span class="status cooking">กำลังทำ</span>
+          {% elif order.status == 'done' %}
+          <span class="status done">เสร็จแล้ว</span>
+          {% endif %}
+        </div>
+        <ul class="food-list">
+          {% for item in order.food_items %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+          <form method="post" action="/update_status">
+            <input type="hidden" name="table_number" value="{{ order.table_number }}" />
+            {% if order.status == 'pending' %}
+            <input type="hidden" name="new_status" value="cooking" />
+            <button type="submit" style="margin-top: 0.5rem; padding: 0.4rem 0.7rem; background: #1e90ff; color: white; border: none; border-radius: 8px; cursor: pointer;">เริ่มทำ</button>
+            {% elif order.status == 'cooking' %}
+            <input type="hidden" name="new_status" value="done" />
+            <button type="submit" style="margin-top: 0.5rem; padding: 0.4rem 0.7rem; background: #10ac84; color: white; border: none; border-radius: 8px; cursor: pointer;">เสร็จแล้ว</button>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>
